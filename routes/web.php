@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\KamarController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,8 +23,9 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer
 
 // Area Staff
 Route::middleware(['auth', 'role:staff,admin'])->prefix('staff')->name('staff.')->group(function () {
-    Route::get('/dashboard', fn() => view('staff.dashboard'))->name('dashboard');
-    // Anggota tim bagian Staff menambahkan rute di sini
+    Route::get('/dashboard', [KamarController::class, 'dashboard'])->name('dashboard');
+    // Anggota 3 - Manajemen Data Kamar
+    Route::resource('kamar', KamarController::class)->except(['show']);
 });
 
 // Area Admin
