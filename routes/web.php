@@ -33,3 +33,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/dashboard', fn() => view('admin.dashboard'))->name('dashboard');
     // Anggota tim bagian Admin menambahkan rute di sini
 });
+
+// ==========================================
+// ROUTE ANGGOTA 2: WELCOME & KATALOG KAMAR
+// ==========================================
+Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/katalog', [\App\Http\Controllers\HomeController::class, 'katalog'])->name('katalog.index');
+Route::get('/katalog/{kamar}', [\App\Http\Controllers\HomeController::class, 'show'])->name('katalog.show');
+Route::post('/katalog/{kamar}/cek-ketersediaan', [\App\Http\Controllers\HomeController::class, 'cekKetersediaan'])->name('katalog.cek');
