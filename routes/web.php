@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RiwayatController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,17 +18,9 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Area Customer
 Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer.')->group(function () {
     Route::get('/dashboard', fn() => view('customer.dashboard'))->name('dashboard');
-    // Anggota tim bagian Customer menambahkan rute di sini
-});
-
-// Area Staff
-Route::middleware(['auth', 'role:staff,admin'])->prefix('staff')->name('staff.')->group(function () {
-    Route::get('/dashboard', fn() => view('staff.dashboard'))->name('dashboard');
-    // Anggota tim bagian Staff menambahkan rute di sini
-});
-
-// Area Admin
-Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn() => view('admin.dashboard'))->name('dashboard');
-    // Anggota tim bagian Admin menambahkan rute di sini
+    
+    // Anggota 5: Riwayat Transaksi & Pembatalan Reservasi
+    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
+    Route::get('/riwayat/{id}', [RiwayatController::class, 'show'])->name('riwayat.show');
+    Route::patch('/riwayat/{id}/batal', [RiwayatController::class, 'cancel'])->name('riwayat.cancel');
 });
