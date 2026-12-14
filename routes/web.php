@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\KamarController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ReservasiController;
+use App\Http\Controllers\PembayaranController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,8 +19,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Area Customer
 Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer.')->group(function () {
-    Route::get('/dashboard', fn() => view('customer.dashboard'))->name('dashboard');
-    // Anggota tim bagian Customer menambahkan rute di sini
+    // Anggota 4 - Sistem Reservasi & Pembayaran
+    Route::get('/dashboard', [ReservasiController::class, 'dashboard'])->name('dashboard');
+    Route::get('/reservasi', [ReservasiController::class, 'index'])->name('reservasi.index');
+    Route::get('/reservasi/create', [ReservasiController::class, 'create'])->name('reservasi.create');
+    Route::post('/reservasi', [ReservasiController::class, 'store'])->name('reservasi.store');
+    Route::get('/pembayaran/{pembayaran}', [PembayaranController::class, 'show'])->name('pembayaran.show');
+    Route::post('/pembayaran/{pembayaran}/konfirmasi', [PembayaranController::class, 'konfirmasi'])->name('pembayaran.konfirmasi');
 });
 
 // Area Staff
